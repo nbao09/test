@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#E3DCF0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Image Hairclip</title>
+  <style>
+    @font-face {
+      font-family: "Quicksand";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("./fonts/quicksand-vietnamese-500.woff2") format("woff2");
+      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+    }
+    @font-face {
+      font-family: "Quicksand";
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("./fonts/quicksand-latin-500.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Quicksand";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("./fonts/quicksand-vietnamese-700.woff2") format("woff2");
+      unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+    }
+    @font-face {
+      font-family: "Quicksand";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("./fonts/quicksand-latin-700.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --bg: #E3DCF0;
+      --surface: #ECE6F6;
+      --card: rgba(246, 243, 250, 0.92);
+      --border: #CFC3E4;
+      --border-soft: #DCD2EC;
+      --text: #2D243B;
+      --muted: #6B5D80;
+      --lilac: #9F83D4;
+      --lilac-hover: #9072C9;
+      --lilac-disabled: #C8B9E2;
+      --pink: #E29BB8;
+      --pink-soft: #F5E6EE;
+      --mint: #53A57E;
+      --warn: #CF9436;
+      --danger: #C9526D;
+      --danger-soft: #F8EAEE;
+      --font-round: "Quicksand", "SF Pro Rounded", ui-rounded, "Segoe UI Rounded", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --shadow-card: 0 4px 16px rgba(45, 36, 59, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-round);
+      font-weight: 500;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      position: relative;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Subtle Kuromi watermark layered softly beneath the dusty lavender background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("./assets/kuromi-bg.png");
+      background-repeat: repeat;
+      background-size: 156px 156px;
+      background-position: center;
+      opacity: 0.09;
+    }
+
+    /* Subtle "Hanh Cute" marks placed inside visible mobile UI areas */
+    .ee {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: var(--font-round);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #7E63AD;
+      white-space: nowrap;
+      line-height: 1;
+      z-index: 0;
+    }
+    .ee-pink { color: #C27498; }
+    .ee-soft { font-weight: 500; }
+    .ee-head { top: 50%; left: 53%; font-size: 12px; opacity: 0.25; transform: translate(-50%, -50%) rotate(-7deg); }
+    .ee-stage-tl { top: 12px; left: 14px; font-size: 13px; opacity: 0.27; transform: rotate(-9deg); }
+    .ee-stage-tr { top: 12px; right: 10px; font-size: 13px; opacity: 0.23; transform: rotate(8deg); }
+    .ee-stage-bl { bottom: 12px; left: 16px; font-size: 14px; opacity: 0.24; transform: rotate(6deg); }
+    .ee-stage-br { bottom: 11px; right: 14px; font-size: 12px; opacity: 0.28; transform: rotate(-8deg); }
+    .ee-zoom { top: 50%; left: 62%; font-size: 11px; opacity: 0.24; transform: translate(-50%, -50%) rotate(5deg); }
+    .ee-bright-l { top: 50%; left: 8px; font-size: 12px; opacity: 0.26; transform: translateY(-50%) rotate(-8deg); }
+    .ee-bright-r { top: 50%; right: 8px; font-size: 13px; opacity: 0.24; transform: translateY(-50%) rotate(9deg); }
+    .ee-card { bottom: 4px; right: 16px; font-size: 12px; opacity: 0.26; transform: rotate(6deg); }
+    .ee-footer {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7E63AD;
+      opacity: 0.28;
+      transform: translateX(-50%) rotate(-3deg);
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ic {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .ic-sm { width: 14px; height: 14px; }
+    .ic-lg { width: 18px; height: 18px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      padding: 15px;
+    }
+
+    /* Minimal header */
+    .header {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+    }
+    .brand-title {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-badge {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
+    .status-badge.is-preview .status-dot { background: var(--lilac); }
+    .status-badge.is-uploading .status-dot { background: var(--warn); }
+    .status-badge.is-success { background: var(--pink-soft); border-color: var(--pink); color: var(--text); }
+    .status-badge.is-success .status-dot { background: var(--pink); }
+    .status-badge.is-error { background: var(--danger-soft); border-color: #DF9EAD; color: var(--danger); }
+    .status-badge.is-error .status-dot { background: var(--danger); }
+
+    /* Stage toolbar */
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 13px;
+    }
+    .orient-toggle {
+      position: relative;
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+    .orient-pill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(45, 36, 59, 0.10);
+      transition: transform 380ms cubic-bezier(0.34, 1.35, 0.64, 1);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .orient-toggle.is-portrait .orient-pill {
+      transform: translateX(100%);
+    }
+    .orient-btn {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 220ms ease;
+    }
+    .orient-btn .ic { opacity: 0.6; transition: opacity 220ms ease; }
+    .orient-btn.active { color: var(--text); }
+    .orient-btn.active .ic { opacity: 1; }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .icon-btn:active { background: #E3DAF2; border-color: var(--lilac); }
+
+    /* Clean light hairclip mockup — fixed stage height guarantees zero layout shift */
+    .clip-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      height: 306px;
+      overflow: hidden;
+    }
+    .hairclip {
+      position: relative;
+      z-index: 1;
+      padding: 12px;
+      border-radius: 26px;
+      background: #FAF8FD;
+      border: 2px solid var(--border);
+      box-shadow: 0 5px 14px rgba(45, 36, 59, 0.09);
+      transform-origin: center center;
+      will-change: width, height, transform;
+      transition:
+        width 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 420ms ease;
+    }
+    .hairclip::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 44%;
+      min-height: 30px;
+      border-radius: 7px 3px 3px 7px;
+      background: #E0D5F0;
+      border: 1.5px solid #C5B5DE;
+      transition: opacity 220ms ease;
+    }
+    .hairclip::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -8px;
+      transform: translateX(-50%);
+      width: 44%;
+      height: 10px;
+      border-radius: 7px 7px 3px 3px;
+      background: #E0D5F0;
+      border: 1.5px solid #C5B5DE;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .hairclip.is-landscape { width: 278px; height: 158px; border-radius: 26px; }
+    .hairclip.is-portrait { width: 158px; height: 278px; border-radius: 24px; }
+    .hairclip.is-portrait::before { opacity: 0; }
+    .hairclip.is-portrait::after { opacity: 1; }
+    .hairclip.flip-to-portrait { animation: flipToPortrait 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hairclip.flip-to-landscape { animation: flipToLandscape 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .tft-bezel {
+      width: 100%;
+      height: 100%;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--text);
+    }
+    .tft-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #EDE7F7;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    .tft-screen.is-dragging { cursor: grabbing; }
+    #previewCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: opacity 240ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .tft-screen.is-morphing #previewCanvas {
+      opacity: 0.22;
+      transform: scale(0.95);
+    }
+
+    .crop-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+      background-image:
+        linear-gradient(to right, transparent calc(33.333% - 0.5px), rgba(255, 255, 255, 0.55) 33.333%, transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), rgba(255, 255, 255, 0.55) 66.666%, transparent calc(66.666% + 0.5px)),
+        linear-gradient(to bottom, transparent calc(33.333% - 0.5px), rgba(255, 255, 255, 0.55) 33.333%, transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), rgba(255, 255, 255, 0.55) 66.666%, transparent calc(66.666% + 0.5px));
+    }
+    .tft-screen.is-dragging .crop-grid { opacity: 1; }
+
+    .empty-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: #EDE7F7;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 8px;
+      text-align: center;
+      transition: opacity 200ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tft-screen.is-morphing .empty-overlay { opacity: 0.35; transform: scale(0.95); }
+    .empty-overlay.hidden { opacity: 0; pointer-events: none; }
+    .empty-overlay img { width: 28px; height: 28px; opacity: 0.65; }
+    .empty-overlay span { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+
+    /* Simplified controls */
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slider-row { display: flex; flex-direction: column; gap: 6px; }
+    .slider-head { position: relative; display: flex; align-items: center; justify-content: space-between; font-size: 0.8rem; font-weight: 500; color: var(--text); }
+    .slider-head label, .slider-val { position: relative; z-index: 1; }
+    .slider-val { font-size: 0.76rem; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .slider-track-wrap { display: flex; align-items: center; gap: 8px; }
+    .step-btn {
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .step-btn:active { background: var(--surface); border-color: var(--lilac); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: #DDD3EE;
+      outline: none;
+      margin: 0;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--lilac);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 5px rgba(45, 36, 59, 0.22);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--lilac);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 1px 5px rgba(45, 36, 59, 0.22);
+      cursor: pointer;
+    }
+
+    .brighten-row {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      min-height: 34px;
+    }
+    .brighten-chip {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .brighten-chip .ic { opacity: 0.65; }
+    .brighten-chip.active {
+      background: var(--pink-soft);
+      border-color: var(--pink);
+      color: var(--text);
+    }
+    .brighten-chip.active .ic { opacity: 1; }
+
+    /* Actions */
+    .actions { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding-bottom: 20px; }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+    .btn {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      appearance: none;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 13px 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.985); }
+
+    .btn-choose {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-choose:hover:not(:disabled) { background: var(--surface); border-color: var(--lilac); }
+    .btn-choose:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-send {
+      background: var(--lilac);
+      color: #FFFFFF;
+      border: 1.5px solid #9376CB;
+    }
+    .btn-send:hover:not(:disabled) { background: var(--lilac-hover); }
+    .btn-send:disabled {
+      background: var(--lilac-disabled);
+      border-color: var(--border);
+      color: #F6F3FA;
+      cursor: not-allowed;
+    }
+    .btn-send:disabled .ic { opacity: 0.78; }
+
+    /* Progress bar */
+    .progress-wrap { position: relative; z-index: 1; display: none; flex-direction: column; gap: 6px; margin-top: 2px; }
+    .progress-wrap.visible { display: flex; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+    .progress-track { width: 100%; height: 8px; border-radius: var(--radius-pill); background: #E5DDF2; overflow: hidden; }
+    .progress-bar { width: 0%; height: 100%; border-radius: var(--radius-pill); background: var(--pink); transition: width 0.22s ease; }
+
+    /* Feedback banners */
+    .banner {
+      position: relative;
+      z-index: 1;
+      display: none;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 13px;
+      border-radius: var(--radius-lg);
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.38;
+      animation: popIn 0.2s ease;
+    }
+    .banner.visible { display: flex; }
+    .banner-success { background: var(--pink-soft); border: 1px solid var(--pink); color: var(--text); }
+    .banner-error { background: var(--danger-soft); border: 1px solid #DF9EAD; color: var(--danger); }
+
+    /* Short footer */
+    .footer { position: relative; text-align: center; padding: 2px 12px 24px; }
+    .footer p { position: relative; z-index: 1; margin: 0; font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes flipToPortrait {
+      0%   { transform: scale(1) rotate(0deg); }
+      35%  { transform: scale(0.95) rotate(2.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes flipToLandscape {
+      0%   { transform: scale(1) rotate(0deg); }
+      35%  { transform: scale(0.95) rotate(-2.5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orient-pill, .hairclip, #previewCanvas, .empty-overlay {
+        transition-duration: 1ms !important;
+        animation-duration: 1ms !important;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .brand-title { font-size: 1.05rem; }
+      .orient-btn { font-size: 0.73rem; padding: 6px 8px; }
+      .clip-stage { height: 276px; }
+      .hairclip.is-landscape { width: 248px; height: 143px; }
+      .hairclip.is-portrait { width: 143px; height: 248px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="card header">
+      <h1 class="brand-title">Image Hairclip</h1>
+      <div id="statusBadge" class="status-badge" role="status" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Sẵn sàng</span>
+      </div>
+      <span class="ee ee-pink ee-soft ee-head" aria-hidden="true">Hanh Cute</span>
+    </header>
+
+    <section class="card" aria-label="Xem trước và cắt ảnh">
+      <div class="stage-top">
+        <div id="orientToggle" class="orient-toggle" role="group" aria-label="Xoay khung">
+          <span class="orient-pill" aria-hidden="true"></span>
+          <button type="button" id="btnLandscape" class="orient-btn active" aria-pressed="true">
+            <img class="ic" src="./assets/icons/rectangle-horizontal.svg" alt="">
+            <span>Ngang</span>
+          </button>
+          <button type="button" id="btnPortrait" class="orient-btn" aria-pressed="false">
+            <img class="ic" src="./assets/icons/rectangle-vertical.svg" alt="">
+            <span>Dọc</span>
+          </button>
+        </div>
+
+        <button type="button" id="btnReset" class="icon-btn">
+          <img class="ic ic-sm" src="./assets/icons/rotate-ccw.svg" alt="">
+          <span>Đặt lại</span>
+        </button>
+      </div>
+
+      <div class="clip-stage">
+        <span class="ee ee-stage-tl" aria-hidden="true">Hanh Cute</span>
+        <span class="ee ee-pink ee-stage-tr" aria-hidden="true">Hanh Cute</span>
+        <span class="ee ee-pink ee-soft ee-stage-bl" aria-hidden="true">Hanh Cute</span>
+        <span class="ee ee-soft ee-stage-br" aria-hidden="true">Hanh Cute</span>
+        <div id="hairclip" class="hairclip is-landscape">
+          <div class="tft-bezel">
+            <div id="screenBox" class="tft-screen" aria-label="Khung màn hình kẹp tóc để kéo thả ảnh">
+              <canvas id="previewCanvas" width="320" height="160"></canvas>
+              <div class="crop-grid" aria-hidden="true"></div>
+              <div id="emptyOverlay" class="empty-overlay" role="button" tabindex="0" aria-label="Chạm để chọn ảnh">
+                <img src="./assets/icons/image.svg" alt="">
+                <span>Chạm để chọn ảnh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="slider-row">
+          <div class="slider-head">
+            <label for="zoomSlider">Phóng to / Thu nhỏ</label>
+            <span class="ee ee-soft ee-zoom" aria-hidden="true">Hanh Cute</span>
+            <span id="zoomVal" class="slider-val">100%</span>
+          </div>
+          <div class="slider-track-wrap">
+            <button type="button" id="zoomMinus" class="step-btn" aria-label="Thu nhỏ">
+              <img class="ic ic-sm" src="./assets/icons/minus.svg" alt="">
+            </button>
+            <input type="range" id="zoomSlider" min="100" max="400" step="1" value="100">
+            <button type="button" id="zoomPlus" class="step-btn" aria-label="Phóng to">
+              <img class="ic ic-sm" src="./assets/icons/plus.svg" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="brighten-row">
+          <span class="ee ee-pink ee-soft ee-bright-l" aria-hidden="true">Hanh Cute</span>
+          <button type="button" id="btnBrighten" class="brighten-chip" aria-pressed="false">
+            <img class="ic ic-sm" src="./assets/icons/sun.svg" alt="">
+            <span>Làm sáng ảnh</span>
+          </button>
+          <span class="ee ee-soft ee-bright-r" aria-hidden="true">Hanh Cute</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card actions" aria-label="Chọn và gửi ảnh">
+      <input id="fileInput" class="file-input" type="file" accept="image/*">
+
+      <button type="button" id="btnChoose" class="btn btn-choose">
+        <img class="ic ic-lg" src="./assets/icons/image.svg" alt="">
+        <span>Chọn ảnh</span>
+      </button>
+
+      <button type="button" id="btnSend" class="btn btn-send" disabled>
+        <img class="ic ic-lg" src="./assets/icons/send.svg" alt="">
+        <span>Gửi lên kẹp tóc</span>
+      </button>
+
+      <div id="progressWrap" class="progress-wrap" aria-live="polite">
+        <div class="progress-head">
+          <span id="progressLabel">Đang gửi ảnh...</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="bannerSuccess" class="banner banner-success" role="status" aria-live="polite">
+        <img class="ic ic-lg" src="./assets/icons/circle-check.svg" alt="">
+        <span id="successMsg">Đã gửi xong! Kẹp tóc sẽ tự khởi động lại nha 💜</span>
+      </div>
+
+      <div id="bannerError" class="banner banner-error" role="alert">
+        <img class="ic ic-lg" src="./assets/icons/circle-alert.svg" alt="">
+        <span id="errorMsg">Không gửi được ảnh. Kiểm tra Wi-Fi kẹp tóc rồi thử lại nhé!</span>
+      </div>
+      <span class="ee ee-pink ee-soft ee-card" aria-hidden="true">Hanh Cute</span>
+    </section>
+
+    <footer class="footer">
+      <p>Kéo để căn ảnh, chụm 2 ngón để phóng to.</p>
+      <span class="ee-footer" aria-hidden="true">Hanh Cute</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+       * CẤU HÌNH GỬI ẢNH LÊN ESP32 (ĐÃ CỐ ĐỊNH CHUẨN)
+       *   - Endpoint : POST /upload (FormData multipart)
+       *   - Field    : "file" (tên file: "image.raw")
+       *   - Định dạng: RAW RGB565 16-bit Big-Endian (MSB trước)
+       *   - Dung lượng: 160 * 80 * 2 = 25,600 bytes (cả ngang 160x80 & dọc 80x160)
+       *   - Field phụ : width, height, orientation, endian ("big")
+       *
+       * Gợi ý phía ESP32: trả HTTP 200 ("OK") trước khi gọi ESP.restart()
+       * (delay ~300–500ms) để điện thoại nhận được thông báo thành công.
+       * ===================================================================== */
+      const ESP32_CONFIG = {
+        uploadUrl: "/upload",
+        formFieldName: "file",
+        filename: "image.raw",
+        endian: "big",
+        expectedBytes: 160 * 80 * 2, // 25,600 bytes
+        timeoutMs: 15000
+      };
+
+      const state = {
+        orientation: "landscape", // "landscape" (160x80) | "portrait" (80x160)
+        hasImage: false,
+        srcCanvas: null,
+        srcW: 0,
+        srcH: 0,
+        objectUrl: null,
+        coverScale: 1,
+        zoomPct: 100,
+        offsetX: 0,
+        offsetY: 0,
+        brighten: false,
+        uploading: false
+      };
+
+      const exportCanvas = document.createElement("canvas");
+      const exportCtx = exportCanvas.getContext("2d", { willReadFrequently: true });
+      const lutBuf = new Uint8Array(256);
+
+      const $ = (id) => document.getElementById(id);
+      const statusBadge = $("statusBadge");
+      const statusText = $("statusText");
+      const hairclip = $("hairclip");
+      const screenBox = $("screenBox");
+      const previewCanvas = $("previewCanvas");
+      const previewCtx = previewCanvas.getContext("2d");
+      const emptyOverlay = $("emptyOverlay");
+
+      const orientToggle = $("orientToggle");
+      const btnLandscape = $("btnLandscape");
+      const btnPortrait = $("btnPortrait");
+      const btnReset = $("btnReset");
+      const zoomSlider = $("zoomSlider");
+      const zoomVal = $("zoomVal");
+      const zoomMinus = $("zoomMinus");
+      const zoomPlus = $("zoomPlus");
+      const btnBrighten = $("btnBrighten");
+
+      const fileInput = $("fileInput");
+      const btnChoose = $("btnChoose");
+      const btnSend = $("btnSend");
+      const progressWrap = $("progressWrap");
+      const progressLabel = $("progressLabel");
+      const progressPct = $("progressPct");
+      const progressBar = $("progressBar");
+      const bannerSuccess = $("bannerSuccess");
+      const successMsg = $("successMsg");
+      const bannerError = $("bannerError");
+      const errorMsg = $("errorMsg");
+
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartZoom = 100;
+      let rafPending = false;
+      let morphTimer = null;
+      let flipCleanupTimer = null;
+
+      function getTargetSize() {
+        return state.orientation === "landscape" ? { w: 160, h: 80 } : { w: 80, h: 160 };
+      }
+
+      function setStatus(text, kind) {
+        statusText.textContent = text;
+        statusBadge.className = "status-badge" + (kind ? " is-" + kind : "");
+      }
+
+      function hideBanners() {
+        bannerSuccess.classList.remove("visible");
+        bannerError.classList.remove("visible");
+      }
+
+      function showSuccess(message) {
+        bannerError.classList.remove("visible");
+        successMsg.textContent = message;
+        bannerSuccess.classList.add("visible");
+      }
+
+      function showError(message) {
+        bannerSuccess.classList.remove("visible");
+        errorMsg.textContent = message;
+        bannerError.classList.add("visible");
+      }
+
+      function setProgress(pct, label) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        progressWrap.classList.add("visible");
+        progressBar.style.width = clamped + "%";
+        progressPct.textContent = clamped + "%";
+        if (label) progressLabel.textContent = label;
+      }
+
+      function buildBrightenLUT() {
+        // Làm sáng nhẹ + tăng tương phản dịu để ảnh không bị tối trên màn TFT 0.96"
+        const bOffset = 18 * 2.1;
+        const cMapped = 12 * 2.2;
+        const factor = (259 * (cMapped + 255)) / (255 * (259 - cMapped));
+        for (let i = 0; i < 256; i++) {
+          let v = factor * (i - 128) + 128 + bOffset;
+          if (v < 0) v = 0;
+          else if (v > 255) v = 255;
+          lutBuf[i] = v | 0;
+        }
+        return lutBuf;
+      }
+
+      function computeCoverScale() {
+        if (!state.hasImage) return 1;
+        const { w, h } = getTargetSize();
+        return Math.max(w / state.srcW, h / state.srcH);
+      }
+
+      function clampOffset() {
+        if (!state.hasImage) { state.offsetX = 0; state.offsetY = 0; return; }
+        const { w, h } = getTargetSize();
+        const scale = state.coverScale * (state.zoomPct / 100);
+        const maxX = Math.max(0, (state.srcW * scale - w) / 2);
+        const maxY = Math.max(0, (state.srcH * scale - h) / 2);
+        state.offsetX = Math.max(-maxX, Math.min(maxX, state.offsetX));
+        state.offsetY = Math.max(-maxY, Math.min(maxY, state.offsetY));
+      }
+
+      function syncControls() {
+        zoomSlider.value = String(Math.round(state.zoomPct));
+        zoomVal.textContent = Math.round(state.zoomPct) + "%";
+        btnBrighten.classList.toggle("active", state.brighten);
+        btnBrighten.setAttribute("aria-pressed", String(state.brighten));
+      }
+
+      function renderToTargetCanvas() {
+        const { w, h } = getTargetSize();
+        if (exportCanvas.width !== w || exportCanvas.height !== h) {
+          exportCanvas.width = w;
+          exportCanvas.height = h;
+        }
+        exportCtx.fillStyle = "#000000";
+        exportCtx.fillRect(0, 0, w, h);
+        if (!state.hasImage || !state.srcCanvas) return null;
+
+        clampOffset();
+        const scale = state.coverScale * (state.zoomPct / 100);
+        const drawW = state.srcW * scale;
+        const drawH = state.srcH * scale;
+        exportCtx.imageSmoothingEnabled = true;
+        exportCtx.imageSmoothingQuality = "high";
+        exportCtx.drawImage(
+          state.srcCanvas,
+          (w - drawW) / 2 + state.offsetX,
+          (h - drawH) / 2 + state.offsetY,
+          drawW,
+          drawH
+        );
+
+        const imgData = exportCtx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+        const lut = state.brighten ? buildBrightenLUT() : null;
+
+        // Lượng tử hóa về màu RGB565 để xem trước sát với màn TFT thực tế
+        for (let i = 0; i < data.length; i += 4) {
+          const r = lut ? lut[data[i]] : data[i];
+          const g = lut ? lut[data[i + 1]] : data[i + 1];
+          const b = lut ? lut[data[i + 2]] : data[i + 2];
+          const r5 = r >> 3;
+          const g6 = g >> 2;
+          const b5 = b >> 3;
+          data[i] = (r5 << 3) | (r5 >> 2);
+          data[i + 1] = (g6 << 2) | (g6 >> 4);
+          data[i + 2] = (b5 << 3) | (b5 >> 2);
+          data[i + 3] = 255;
+        }
+        exportCtx.putImageData(imgData, 0, 0);
+        return imgData;
+      }
+
+      function renderPreview() {
+        rafPending = false;
+        const { w, h } = getTargetSize();
+        const previewScale = 2;
+        if (previewCanvas.width !== w * previewScale || previewCanvas.height !== h * previewScale) {
+          previewCanvas.width = w * previewScale;
+          previewCanvas.height = h * previewScale;
+        }
+        if (!state.hasImage) {
+          previewCtx.fillStyle = "#EDE7F7";
+          previewCtx.fillRect(0, 0, previewCanvas.width, previewCanvas.height);
+          return;
+        }
+        renderToTargetCanvas();
+        previewCtx.imageSmoothingEnabled = false;
+        previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+        previewCtx.drawImage(exportCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+      }
+
+      function scheduleRender() {
+        if (!rafPending) { rafPending = true; requestAnimationFrame(renderPreview); }
+      }
+
+      function convertRgbaToRGB565BigEndian(rgbaData) {
+        const bytes = new Uint8Array((rgbaData.length >> 2) * 2);
+        for (let i = 0, o = 0; i < rgbaData.length; i += 4, o += 2) {
+          const r = rgbaData[i];
+          const g = rgbaData[i + 1];
+          const b = rgbaData[i + 2];
+          const rgb565 = ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3);
+          bytes[o] = (rgb565 >> 8) & 0xFF;
+          bytes[o + 1] = rgb565 & 0xFF;
+        }
+        return bytes;
+      }
+
+      function exportRGB565() {
+        const imgData = renderToTargetCanvas();
+        if (!imgData) throw new Error("Chưa có ảnh để gửi.");
+        const bytes = convertRgbaToRGB565BigEndian(imgData.data);
+        if (bytes.byteLength !== ESP32_CONFIG.expectedBytes) {
+          throw new Error("Kích thước ảnh xuất không hợp lệ.");
+        }
+        return bytes;
+      }
+
+      async function uploadToEsp32(rgb565Bytes) {
+        const { w, h } = getTargetSize();
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ESP32_CONFIG.timeoutMs);
+        let ticker = null;
+
+        try {
+          setProgress(40, "Đang gửi lên kẹp tóc...");
+          let fakePct = 40;
+          ticker = setInterval(() => {
+            if (fakePct < 90) {
+              fakePct += Math.random() * 8 + 2;
+              setProgress(Math.min(90, fakePct), "Đang lưu ảnh...");
+            }
+          }, 180);
+
+          const form = new FormData();
+          form.append(
+            ESP32_CONFIG.formFieldName,
+            new Blob([rgb565Bytes], { type: "application/octet-stream" }),
+            ESP32_CONFIG.filename
+          );
+          form.append("width", String(w));
+          form.append("height", String(h));
+          form.append("orientation", state.orientation);
+          form.append("endian", ESP32_CONFIG.endian);
+
+          const res = await fetch(ESP32_CONFIG.uploadUrl, {
+            method: "POST",
+            body: form,
+            signal: controller.signal
+          });
+          clearInterval(ticker);
+          ticker = null;
+
+          if (!res.ok) {
+            throw new Error(`Không gửi được ảnh (mã lỗi ${res.status}).`);
+          }
+          setProgress(100, "Hoàn tất!");
+          return res;
+        } finally {
+          clearTimeout(timer);
+          if (ticker) clearInterval(ticker);
+        }
+      }
+
+      function loadImageFile(file) {
+        if (!file) return;
+        hideBanners();
+        if (!file.type.startsWith("image/")) {
+          showError("Vui lòng chọn tệp hình ảnh (JPG, PNG, WebP...).");
+          return;
+        }
+        if (state.objectUrl) { URL.revokeObjectURL(state.objectUrl); state.objectUrl = null; }
+
+        const url = URL.createObjectURL(file);
+        state.objectUrl = url;
+        const img = new Image();
+
+        img.onload = () => {
+          const maxSide = 1024;
+          let tw = img.naturalWidth || img.width;
+          let th = img.naturalHeight || img.height;
+          if (!tw || !th) { showError("Không đọc được kích thước ảnh."); return; }
+          if (Math.max(tw, th) > maxSide) {
+            const ratio = maxSide / Math.max(tw, th);
+            tw = Math.max(1, Math.round(tw * ratio));
+            th = Math.max(1, Math.round(th * ratio));
+          }
+          const sc = document.createElement("canvas");
+          sc.width = tw;
+          sc.height = th;
+          sc.getContext("2d").drawImage(img, 0, 0, tw, th);
+
+          URL.revokeObjectURL(url);
+          if (state.objectUrl === url) state.objectUrl = null;
+
+          state.srcCanvas = sc;
+          state.srcW = tw;
+          state.srcH = th;
+          state.hasImage = true;
+          state.zoomPct = 100;
+          state.offsetX = 0;
+          state.offsetY = 0;
+          state.coverScale = computeCoverScale();
+
+          emptyOverlay.classList.add("hidden");
+          btnSend.disabled = false;
+          progressWrap.classList.remove("visible");
+
+          syncControls();
+          renderPreview();
+          setStatus("Đã chọn ảnh", "");
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          if (state.objectUrl === url) state.objectUrl = null;
+          showError("Không mở được ảnh này. Bạn thử chọn ảnh khác nhé!");
+        };
+        img.src = url;
+      }
+
+      function setOrientation(next) {
+        if (state.orientation === next) return;
+        state.orientation = next;
+        const isLand = next === "landscape";
+
+        // Cancel pending morph timers so rapid taps stay crisp and never stick faded
+        if (morphTimer) { clearTimeout(morphTimer); morphTimer = null; }
+        if (flipCleanupTimer) { clearTimeout(flipCleanupTimer); flipCleanupTimer = null; }
+
+        orientToggle.classList.toggle("is-portrait", !isLand);
+        btnLandscape.classList.toggle("active", isLand);
+        btnPortrait.classList.toggle("active", !isLand);
+        btnLandscape.setAttribute("aria-pressed", String(isLand));
+        btnPortrait.setAttribute("aria-pressed", String(!isLand));
+
+        screenBox.classList.add("is-morphing");
+        hairclip.classList.remove("flip-to-portrait", "flip-to-landscape");
+        void hairclip.offsetWidth; // restart gentle pulse animation cleanly
+        hairclip.classList.toggle("is-landscape", isLand);
+        hairclip.classList.toggle("is-portrait", !isLand);
+        hairclip.classList.add(isLand ? "flip-to-landscape" : "flip-to-portrait");
+
+        morphTimer = setTimeout(() => {
+          morphTimer = null;
+          if (state.hasImage) {
+            state.coverScale = computeCoverScale();
+            state.offsetX = 0;
+            state.offsetY = 0;
+            clampOffset();
+          }
+          renderPreview();
+          requestAnimationFrame(() => {
+            screenBox.classList.remove("is-morphing");
+          });
+        }, 150);
+
+        flipCleanupTimer = setTimeout(() => {
+          flipCleanupTimer = null;
+          hairclip.classList.remove("flip-to-portrait", "flip-to-landscape");
+        }, 440);
+      }
+
+      function resetAll() {
+        state.zoomPct = 100;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        state.brighten = false;
+        if (state.hasImage) state.coverScale = computeCoverScale();
+        syncControls();
+        renderPreview();
+      }
+
+      function getPointerDist() {
+        const pts = Array.from(activePointers.values());
+        if (pts.length < 2) return 0;
+        return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      }
+
+      screenBox.addEventListener("pointerdown", (e) => {
+        if (!state.hasImage) return;
+        e.preventDefault();
+        try { screenBox.setPointerCapture(e.pointerId); } catch (_) {}
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        screenBox.classList.add("is-dragging");
+        if (activePointers.size === 2) {
+          pinchStartDist = getPointerDist();
+          pinchStartZoom = state.zoomPct;
+        }
+      });
+
+      screenBox.addEventListener("pointermove", (e) => {
+        if (!state.hasImage || !activePointers.has(e.pointerId)) return;
+        const prev = activePointers.get(e.pointerId);
+        const cur = { x: e.clientX, y: e.clientY };
+        if (activePointers.size === 1) {
+          const rect = screenBox.getBoundingClientRect();
+          const { w, h } = getTargetSize();
+          if (rect.width > 0 && rect.height > 0) {
+            state.offsetX += (cur.x - prev.x) * (w / rect.width);
+            state.offsetY += (cur.y - prev.y) * (h / rect.height);
+            clampOffset();
+            scheduleRender();
+          }
+          activePointers.set(e.pointerId, cur);
+        } else if (activePointers.size === 2) {
+          activePointers.set(e.pointerId, cur);
+          const dist = getPointerDist();
+          if (pinchStartDist > 10 && dist > 10) {
+            state.zoomPct = Math.max(100, Math.min(400, pinchStartZoom * (dist / pinchStartDist)));
+            clampOffset();
+            syncControls();
+            scheduleRender();
+          }
+        }
+      });
+
+      function endPointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchStartDist = 0;
+        if (activePointers.size === 0) screenBox.classList.remove("is-dragging");
+      }
+
+      screenBox.addEventListener("pointerup", endPointer);
+      screenBox.addEventListener("pointercancel", endPointer);
+      screenBox.addEventListener("pointerleave", (e) => {
+        if (!screenBox.hasPointerCapture || !screenBox.hasPointerCapture(e.pointerId)) endPointer(e);
+      });
+
+      screenBox.addEventListener("wheel", (e) => {
+        if (!state.hasImage) return;
+        e.preventDefault();
+        state.zoomPct = Math.max(100, Math.min(400, state.zoomPct + (e.deltaY < 0 ? 12 : -12)));
+        clampOffset();
+        syncControls();
+        scheduleRender();
+      }, { passive: false });
+
+      btnChoose.addEventListener("click", () => fileInput.click());
+      emptyOverlay.addEventListener("click", () => fileInput.click());
+      emptyOverlay.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+      });
+
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files && fileInput.files[0]) {
+          loadImageFile(fileInput.files[0]);
+          fileInput.value = "";
+        }
+      });
+
+      btnLandscape.addEventListener("click", () => setOrientation("landscape"));
+      btnPortrait.addEventListener("click", () => setOrientation("portrait"));
+      btnReset.addEventListener("click", resetAll);
+
+      zoomSlider.addEventListener("input", () => {
+        state.zoomPct = Number(zoomSlider.value);
+        zoomVal.textContent = Math.round(state.zoomPct) + "%";
+        clampOffset();
+        scheduleRender();
+      });
+      zoomMinus.addEventListener("click", () => {
+        state.zoomPct = Math.max(100, state.zoomPct - 15);
+        clampOffset(); syncControls(); scheduleRender();
+      });
+      zoomPlus.addEventListener("click", () => {
+        state.zoomPct = Math.min(400, state.zoomPct + 15);
+        clampOffset(); syncControls(); scheduleRender();
+      });
+
+      btnBrighten.addEventListener("click", () => {
+        state.brighten = !state.brighten;
+        syncControls();
+        scheduleRender();
+      });
+
+      btnSend.addEventListener("click", async () => {
+        if (!state.hasImage || state.uploading) return;
+        hideBanners();
+        state.uploading = true;
+        btnSend.disabled = true;
+        btnChoose.disabled = true;
+        setStatus("Đang gửi...", "uploading");
+        setProgress(15, "Đang chuẩn bị ảnh...");
+
+        try {
+          await new Promise((r) => requestAnimationFrame(() => r()));
+          const rgb565Bytes = exportRGB565();
+          await uploadToEsp32(rgb565Bytes);
+          setStatus("Đã gửi", "success");
+          showSuccess("Đã gửi xong! Kẹp tóc sẽ tự khởi động lại nha 💜");
+        } catch (err) {
+          setStatus("Lỗi kết nối", "error");
+          const msg = err && err.name === "AbortError"
+            ? "Quá thời gian chờ kẹp tóc phản hồi. Bạn kiểm tra Wi-Fi và thử lại nhé!"
+            : (err && err.message) || "Không gửi được ảnh lên kẹp tóc.";
+          showError(msg);
+          progressWrap.classList.remove("visible");
+        } finally {
+          state.uploading = false;
+          btnSend.disabled = !state.hasImage;
+          btnChoose.disabled = false;
+        }
+      });
+
+      setStatus(location.protocol === "file:" ? "Xem thử" : "Sẵn sàng", location.protocol === "file:" ? "preview" : "");
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>
