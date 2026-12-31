@@ -301,7 +301,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 11px;
 }
 .orient-toggle {
@@ -332,7 +332,9 @@ body::before {
 .orient-btn {
   position: relative;
   z-index: 1;
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
   appearance: none;
   border: 0;
   background: transparent;
@@ -380,10 +382,16 @@ body::before {
   color: var(--text);
 }
 .flip-btn.is-flipped .ic { transform: rotate(180deg); }
-@media (max-width: 390px) {
-  .stage-top { gap: 4px; }
-  .orient-btn { padding: 6px 7px; font-size: 0.72rem; gap: 3px; }
-  .icon-btn { padding: 6px 8px; font-size: 0.72rem; gap: 4px; }
+.stage-flip-row {
+  display: flex;
+  justify-content: center;
+  margin: -2px 0 12px;
+}
+.stage-flip-row .flip-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 8px 14px;
+  font-size: 0.78rem;
 }
 
 /* Hairclip mockup stage (fixed height = 0px layout shift) */
